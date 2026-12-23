@@ -55,7 +55,9 @@ const dither =
   svg {
     display: block;
     width: 100%;
-    height: clamp(210px, 35vw, 470px);
+    /* Same shape as the viewBox, so wide screens show the whole sky. */
+    aspect-ratio: 320 / 114;
+    min-height: 210px;
     margin-top: auto;
   }
 </style>
