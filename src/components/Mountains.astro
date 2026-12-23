@@ -1,22 +1,29 @@
 ---
 // Pixel-art scene. One SVG unit is one "pixel".
-// Each sky band has a dithered top edge so it blends into the band above.
-const bands = [
-  { y: -22, height: 14, color: '#33142f' },
-  { y: -8, height: 14, color: '#4a1a3c' },
-  { y: 6, height: 18, color: '#6c2650' },
-  { y: 24, height: 40, color: '#a03e5c' },
-];
+// The sky fades from the page background to the horizon in small color steps.
+const sky = ['#2c122b', '#33142f', '#3f1736', '#4a1a3c', '#5b2046', '#6c2650', '#863256', '#a03e5c'];
+const top = -32;
+const step = 7;
+
+// Each step starts with 6 rows of dithering that fill in a quarter, a half, then
+// three quarters of the pixels, so it blends into the color above it.
+const dither =
+  'M0 0h1v1h-1zM2 1h1v1h-1z' +
+  'M0 2h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1z' +
+  'M0 4h3v1h-3zM0 5h1v1h-1zM2 5h2v1h-2z';
 ---
 
 <svg viewBox="0 -34 320 114" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">
-  {bands.map(({ y, height, color }, i) => (
-    <pattern id={`dither-${i}`} y={y - 2} width="4" height="2" patternUnits="userSpaceOnUse">
-      <path fill={color} d="M1 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1z" />
-    </pattern>
-    <rect y={y - 2} width="320" height="2" fill={`url(#dither-${i})`} />
-    <rect y={y} width="320" height={height} fill={color} />
-  ))}
+  {sky.map((color, i) => {
+    const y = top + i * step;
+    return (
+      <pattern id={`sky-${i}`} y={y} width="4" height="6" patternUnits="userSpaceOnUse">
+        <path fill={color} d={dither} />
+      </pattern>
+      <rect y={y} width="320" height="6" fill={`url(#sky-${i})`} />
+      <rect y={y + 6} width="320" height={64 - y} fill={color} />
+    );
+  })}
 
   <!-- Stars -->
   <path fill="#8a5a78" d="M46 -40h1v1h-1zM259 -29h1v1h-1zM133 -27h1v1h-1zM120 -25h1v1h-1zM202 -14h1v1h-1z" />
