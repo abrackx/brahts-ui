@@ -13,6 +13,6 @@
   "license": "ISC",
   "description": "Personal website",
   "dependencies": {
-    "astro": "^5.16.6"
+    "astro": "^7.5.3"
   }
 }
